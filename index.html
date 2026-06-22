@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Muhammad Fauzan Muyassar — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f8f9fa;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --accent: #6d28d9;
+      --accent-light: #f5f3ff;
+      --border: #e5e7eb;
+      --radius: 6px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 2rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* LAYOUT */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 140px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      max-width: 480px;
+      margin-bottom: 36px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 5px 12px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .contact-chip svg {
+      width: 13px; height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-child { border-bottom: none; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 36px;
+    }
+
+    /* SUMMARY */
+    .summary-text {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 620px;
+    }
+
+    /* EDUCATION / EXPERIENCE ITEMS */
+    .entry {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 2rem;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .entry:first-of-type { border-top: none; padding-top: 0; }
+
+    .entry-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .entry-sub {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .entry-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .entry-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding-top: 3px;
+      font-weight: 500;
+    }
+
+    .entry ul {
+      padding-left: 16px;
+      margin-top: 8px;
+    }
+
+    .entry ul li {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      line-height: 1.6;
+    }
+
+    .gpa-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      padding: 2px 9px;
+      margin-top: 6px;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .project-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .project-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .project-year {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    /* SKILLS */
+    .skills-block {
+      display: grid;
+      gap: 28px;
+    }
+
+    .skill-group-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 5px 12px;
+      font-weight: 400;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .tag:hover {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* SCROLL ANIMATION */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links li:nth-child(n+4) { display: none; }
+      main { padding: 0 1.2rem; }
+      .hero { padding: 110px 0 60px; }
+      .entry { grid-template-columns: 1fr; }
+      .entry-date { margin-top: -4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#top" class="nav-name">MF Muyassar</a>
+    <ul class="nav-links">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+  </nav>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <div class="hero fade-up">
+      <p class="hero-eyebrow">Automation Engineering · Diponegoro University</p>
+      <h1>Muhammad Fauzan<br>Muyassar</h1>
+      <p class="hero-sub">6th semester student specializing in control systems, industrial instrumentation, and microcontroller programming.</p>
+      <div class="contact-row">
+        <a class="contact-chip" href="tel:081226381560">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2.03z"/></svg>
+          081226381560
+        </a>
+        <a class="contact-chip" href="mailto:fauzanm6@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          fauzanm6@gmail.com
+        </a>
+        <a class="contact-chip" href="https://linkedin.com/in/muhammadfauzan44" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <span class="contact-chip">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Semarang, Central Java
+        </span>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <section id="summary" class="fade-up">
+      <p class="section-label">Summary</p>
+      <p class="summary-text">
+        A 6th semester Automation Engineering student at Diponegoro University with a GPA of 3.42, 
+        interested in control systems and industrial instrumentation. Skilled in electrical wiring, 
+        pneumatic and hydraulic systems, and microcontroller programming. Proven leadership and team 
+        coordination skills — eager to contribute to innovative projects in a dynamic industrial environment.
+      </p>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="fade-up">
+      <p class="section-label">Education</p>
+
+      <div class="entry">
+        <div>
+          <p class="entry-title">Diponegoro University</p>
+          <p class="entry-sub">Bachelor of Applied in Automation Engineering</p>
+          <p class="entry-meta">Specialization in Automation, Instrumentation, and Control Systems</p>
+          <span class="gpa-badge">GPA 3.42 / 4.00</span>
+        </div>
+        <p class="entry-date">Aug 2023 – Present</p>
+      </div>
+
+      <div class="entry">
+        <div>
+          <p class="entry-title">SMAN 3 Cilacap</p>
+          <p class="entry-meta">Natural Science</p>
+        </div>
+        <p class="entry-date">2020 – 2023</p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="fade-up">
+      <p class="section-label">Organization Experience</p>
+
+      <div class="entry">
+        <div>
+          <p class="entry-title">Himpunan Mahasiswa Teknologi Rekayasa Otomasi</p>
+          <p class="entry-sub">Public Relation Staff</p>
+          <p class="entry-meta">Social and Community Fields</p>
+          <ul>
+            <li>Bridging external parties who want to become media partners of the organization.</li>
+            <li>Bridging external parties wishing to provide sponsorship for the organization's work programs.</li>
+          </ul>
+        </div>
+        <p class="entry-date">2024 – 2025</p>
+      </div>
+
+      <div class="entry">
+        <div>
+          <p class="entry-title">Forum Komunikasi Mahasiswa Islam Sekolah Vokasi</p>
+          <p class="entry-sub">Mentoring Supervisory Staff</p>
+          <p class="entry-meta">Mentoring Supervisory Division</p>
+          <ul>
+            <li>Bridging the relationship between the supervising lecturer and the organization being supervised.</li>
+          </ul>
+        </div>
+        <p class="entry-date">May – Dec 2025</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="fade-up">
+      <p class="section-label">Project Experience</p>
+      <div class="projects-grid">
+        <div class="project-card">
+          <p class="project-name">Hotel Room Reservation Program in C Language</p>
+          <p class="project-year">2023</p>
+        </div>
+        <div class="project-card">
+          <p class="project-name">Design and Construction of a Multipurpose Rack Made from Raw L-Angle Iron</p>
+          <p class="project-year">2024</p>
+        </div>
+        <div class="project-card">
+          <p class="project-name">Observation of Temperature Control in a Simple Boiler</p>
+          <p class="project-year">2025</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="fade-up">
+      <p class="section-label">Skills, Activities &amp; Interests</p>
+      <div class="skills-block">
+
+        <div>
+          <p class="skill-group-label">Technical Skills</p>
+          <div class="tags">
+            <span class="tag">Microsoft Office</span>
+            <span class="tag">MATLAB Simulink</span>
+            <span class="tag">Electrical Wiring</span>
+            <span class="tag">Pneumatic Systems</span>
+            <span class="tag">Hydraulic Systems</span>
+            <span class="tag">Basic C Programming</span>
+            <span class="tag">Microcontroller Programming</span>
+            <span class="tag">Automation Systems</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="skill-group-label">Languages</p>
+          <div class="tags">
+            <span class="tag">Indonesian — Native</span>
+            <span class="tag">English — Passive</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="skill-group-label">Soft Skills</p>
+          <div class="tags">
+            <span class="tag">Leadership</span>
+            <span class="tag">Responsibility</span>
+            <span class="tag">Problem-Solving</span>
+            <span class="tag">High Motivation</span>
+            <span class="tag">Communication</span>
+            <span class="tag">Analytical Thinking</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Muhammad Fauzan Muyassar · Automation Engineering · Diponegoro University</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
